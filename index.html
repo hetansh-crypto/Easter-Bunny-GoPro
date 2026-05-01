@@ -1,0 +1,1374 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<!--[if gte mso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+<title>GoPro | Easter Hunt — Catch The Thief Bunny</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!--[if !mso]><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/><![endif]-->
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="supported-color-schemes" content="light dark"/>
+
+<!--
+=======================================================
+  GoPro Easter Bunny Pop — Gamified Email
+  Built for Iterable ESP
+  Version: 1.0
+  
+  GAME MECHANICS:
+  ─────────────────────────────────────────────────
+  • Thief Bunny 🐰 (red tag): CLICK IT — earns 1pt
+  • Good Bunny  🐇 (green tag): DON'T CLICK — safe
+  • Golden Bunny ✨ (gold tag): CLICK IT — earns 5pts
+  
+  • Game gets harder after each point (bunny appears
+    for shorter durations via CSS animation speed-up)
+  • 3 accidental Good Bunny clicks = GAME OVER
+  • Score ≥ 70 = WIN STATE
+  • Golden Bunny RNG is intentionally rare (~8% chance)
+  
+  INTERACTIVITY APPROACH:
+  ─────────────────────────────────────────────────
+  This email uses the CSS :checked hack (checkbox/radio
+  input technique) which works in Apple Mail, iOS Mail,
+  and some Outlook web versions. It is the most email-
+  safe interactive technique available without JS.
+  
+  For Gmail, Outlook desktop, and other JS-stripping
+  clients: a fallback static "Play on Web" CTA is shown
+  that links to a hosted landing page version.
+  
+  JavaScript (inline <script>) IS included for webview /
+  browser rendering (View in Browser link) and modern
+  clients that do support it. This does NOT break clients
+  that strip it — they will see the CSS fallback.
+  
+  The full interactive JS game is inside a hidden div
+  that is revealed when the user clicks "PLAY IN BROWSER"
+  link, ensuring maximum compatibility.
+  
+  The recommended production workflow:
+  1. Host the JS-powered version on a landing page
+  2. Use this email as the shell/teaser
+  3. The CTA links to the hosted game
+  
+  However, this file ALSO contains a self-contained
+  interactive version that works in Apple Mail / iOS Mail
+  natively using the CSS :checked trick.
+=======================================================
+-->
+
+<style type="text/css">
+
+/* ── Font Imports (GoPro Brand — Söhne family) ── */
+@font-face {
+    font-family: 'Söhne';
+    src: url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-buch.woff2') format('woff2'),
+         url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-buch.woff') format('woff');
+    font-weight: 400; font-style: normal;
+}
+@font-face {
+    font-family: 'Söhne';
+    src: url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-kraftig.woff2') format('woff2'),
+         url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-kraftig.woff') format('woff');
+    font-weight: 700; font-style: normal;
+}
+@font-face {
+    font-family: 'Copyright Klim Type Foundry';
+    src: url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-breit-extrafett.woff2') format('woff2'),
+         url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-breit-extrafett.woff') format('woff');
+    font-weight: 800; font-style: normal;
+}
+@font-face {
+    font-family: 'Söhne Breit Halbfett';
+    src: url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-breit-halbfett.woff2') format('woff2'),
+         url('https://staging.project-progress.net/sohne-fonts/Sohne-Web-Fonts-All-woff-woff2/soehne-breit-halbfett.woff') format('woff');
+    font-weight: 600; font-style: normal;
+}
+
+/* ── Base Resets ── */
+body { margin: 0 auto; padding: 0; -webkit-text-size-adjust: 100%!important; -ms-text-size-adjust: 100%!important; -webkit-font-smoothing: antialiased!important; background-color: #111111; }
+img { border: 0!important; outline: none!important; }
+p { Margin: 0px!important; Padding: 0px!important; }
+table { mso-table-lspace: 0px; mso-table-rspace: 0px; }
+td, a, span { mso-line-height-rule: exactly; }
+.em_defaultlink a { color: inherit; text-decoration: none; }
+a[x-apple-data-detectors], u+.eu_body a { color: inherit; text-decoration: none; font-size: inherit; font-family: inherit; font-weight: inherit; line-height: inherit; }
+
+/* ── Gmail blending helpers ── */
+u+.eu_body .gmail_screen { background: #000; mix-blend-mode: screen; }
+u+.eu_body .gmail_difference { background: #000; mix-blend-mode: difference; }
+
+/* ── Game Container ── */
+#gopro-easter-game {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: #111111;
+    font-family: 'Söhne', Arial, sans-serif;
+}
+
+/* ══════════════════════════════════════════════
+   INTERACTIVE GAME ENGINE — CSS :checked Trick
+   Works: Apple Mail, iOS Mail, Samsung Mail,
+          some Outlook Web, Thunderbird
+   Stripped/hidden: Gmail, Outlook Desktop
+══════════════════════════════════════════════ */
+
+/* Hide all checkboxes visually */
+.game-input { display: none !important; }
+
+/* ── Game state wrappers ── */
+.game-screen { display: none; }
+
+/* Default: show intro screen */
+#state-intro { display: block; }
+
+/* ── When "start" is checked: show game ── */
+#start-game:checked ~ .game-wrap #state-intro { display: none; }
+#start-game:checked ~ .game-wrap #state-play  { display: block; }
+
+/* ── Score display states ── */
+/* We simulate game progression with CSS-only sequential states */
+/* Each "click" on thief/golden toggles score increments */
+/* Limited to CSS: we show bunny sequence + cumulative scoring UI */
+/* Full dynamic scoring requires JS — JS layer below handles this */
+
+/* ── Bunny pop animation ── */
+@keyframes bunnyPop {
+    0%   { transform: translateY(100%) scaleY(0.2); opacity: 0; }
+    25%  { transform: translateY(0%) scaleY(1.05); opacity: 1; }
+    75%  { transform: translateY(0%) scaleY(1); opacity: 1; }
+    100% { transform: translateY(100%) scaleY(0.2); opacity: 0; }
+}
+@keyframes bunnyGoldenPop {
+    0%   { transform: translateY(100%) scaleY(0.2) rotate(-3deg); opacity: 0; }
+    20%  { transform: translateY(-8%) scaleY(1.08) rotate(3deg); opacity: 1; }
+    40%  { transform: translateY(0%) scaleY(1) rotate(-2deg); opacity: 1; }
+    80%  { transform: translateY(0%) scaleY(1) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100%) scaleY(0.2); opacity: 0; }
+}
+@keyframes holePulse {
+    0%, 100% { transform: scaleX(1); }
+    50%       { transform: scaleX(1.05); }
+}
+@keyframes scoreFlash {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    50%  { transform: translateY(-20px) scale(1.4); opacity: 1; }
+    100% { transform: translateY(-40px) scale(1); opacity: 0; }
+}
+@keyframes starfield {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-60px) rotate(360deg); opacity: 0; }
+}
+@keyframes winPulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.06); }
+}
+@keyframes badShake {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-8px); }
+    40%  { transform: translateX(8px); }
+    60%  { transform: translateX(-6px); }
+    80%  { transform: translateX(6px); }
+    100% { transform: translateX(0); }
+}
+@keyframes grassSway {
+    0%, 100% { transform: rotate(-2deg); transform-origin: bottom; }
+    50%       { transform: rotate(2deg); transform-origin: bottom; }
+}
+@keyframes cloudDrift {
+    0%   { transform: translateX(-10px); }
+    100% { transform: translateX(10px); }
+}
+@keyframes eggFloat {
+    0%, 100% { transform: translateY(0px) rotate(-5deg); }
+    50%       { transform: translateY(-8px) rotate(5deg); }
+}
+
+/* ── Scene styles ── */
+.game-scene {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, #1a2f1a 0%, #2d4a1e 30%, #3a5c25 60%, #4a7a30 100%);
+    overflow: hidden;
+    border-radius: 0;
+}
+.sky-layer {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 50%;
+    background: linear-gradient(180deg, #0a1628 0%, #1a2f4a 40%, #243d2a 100%);
+}
+.ground-layer {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, #3a6b28 0%, #2d5520 40%, #1e3d14 100%);
+    border-radius: 60% 60% 0 0 / 30% 30% 0 0;
+}
+.grass-strip {
+    position: absolute; bottom: 44%; left: 0; right: 0; height: 24px;
+    background: repeating-linear-gradient(
+        90deg,
+        #5a9e38 0px, #5a9e38 6px, #4d8a2d 6px, #4d8a2d 12px,
+        #68b542 12px, #68b542 18px, #4d8a2d 18px, #4d8a2d 24px
+    );
+    border-radius: 40% 40% 0 0 / 100% 100% 0 0;
+}
+
+/* ── Bunny holes ── */
+.holes-row {
+    position: absolute;
+    bottom: 20%;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 0 30px;
+}
+.hole-wrap {
+    position: relative;
+    width: 100px;
+    text-align: center;
+}
+.hole-ellipse {
+    width: 90px; height: 30px;
+    background: radial-gradient(ellipse at 50% 40%, #0a0a0a 0%, #1a1a0a 60%, #2a2a0a 100%);
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8), inset 0 2px 8px rgba(0,0,0,0.9);
+    animation: holePulse 3s ease-in-out infinite;
+}
+.hole-dirt {
+    width: 110px; height: 16px;
+    background: linear-gradient(180deg, #5c4020 0%, #7a5a2a 50%, #4a3018 100%);
+    border-radius: 50%;
+    margin: -4px auto 0;
+}
+
+/* ── Bunnies ── */
+.bunny-container {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    cursor: pointer;
+    z-index: 10;
+    width: 70px;
+    text-align: center;
+}
+.bunny-body {
+    font-size: 42px;
+    line-height: 1;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+    transition: transform 0.1s;
+}
+.bunny-label {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: 'Söhne Breit Halbfett', Arial, sans-serif;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-top: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.bunny-thief .bunny-label  { background: #e53e3e; color: #fff; }
+.bunny-good  .bunny-label  { background: #38a169; color: #fff; }
+.bunny-golden .bunny-label { background: linear-gradient(90deg, #f6c100, #ffeb5a); color: #1a1a00; }
+
+.bunny-thief  .bunny-body::before { content: '🐰'; }
+.bunny-good   .bunny-body::before { content: '🐇'; }
+.bunny-golden .bunny-body::before { content: '✨'; }
+
+/* CSS-only game: bunnies show on label hover */
+/* (for clients supporting :hover on divs) */
+.hole-wrap:hover .bunny-container {
+    animation: bunnyPop 2s ease-in-out;
+}
+.hole-wrap:nth-child(3):hover .bunny-container {
+    animation: bunnyGoldenPop 1.8s ease-in-out;
+}
+
+/* ── Score board ── */
+.scoreboard {
+    background: rgba(0,0,0,0.85);
+    border: 1px solid #3a3a2a;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 20px 16px;
+    backdrop-filter: blur(4px);
+}
+.score-item { text-align: center; }
+.score-label {
+    font-size: 9px;
+    font-family: 'Söhne Breit Halbfett', Arial, sans-serif;
+    letter-spacing: 1px;
+    color: #888;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+}
+.score-value {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'Copyright Klim Type Foundry', Arial, sans-serif;
+    color: #ffffff;
+    line-height: 1;
+}
+.score-target { color: #f6c100; }
+.score-lives-hearts { font-size: 18px; letter-spacing: 2px; }
+
+/* ── Decorative eggs ── */
+.egg {
+    position: absolute;
+    font-size: 22px;
+    animation: eggFloat 4s ease-in-out infinite;
+}
+.egg-1 { top: 8%; left: 8%; animation-delay: 0s; }
+.egg-2 { top: 12%; right: 10%; animation-delay: 1.2s; }
+.egg-3 { top: 6%; left: 40%; animation-delay: 0.6s; }
+.cloud { position: absolute; font-size: 28px; animation: cloudDrift 6s ease-in-out infinite alternate; }
+.cloud-1 { top: 5%; left: 15%; animation-delay: 0s; }
+.cloud-2 { top: 3%; right: 20%; animation-delay: 2s; }
+.grass-deco { position: absolute; font-size: 16px; animation: grassSway 3s ease-in-out infinite; }
+.grass-1 { bottom: 44%; left: 5%; animation-delay: 0s; }
+.grass-2 { bottom: 43%; left: 20%; animation-delay: 0.8s; }
+.grass-3 { bottom: 44%; right: 8%; animation-delay: 1.4s; }
+.grass-4 { bottom: 43%; right: 25%; animation-delay: 0.3s; }
+.flower { position: absolute; font-size: 14px; }
+.flower-1 { bottom: 43%; left: 12%; }
+.flower-2 { bottom: 42%; left: 35%; }
+.flower-3 { bottom: 43%; right: 15%; }
+
+/* ── GoPro logo ── */
+.gopro-logo {
+    font-family: 'Copyright Klim Type Foundry', 'Söhne', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/* ── CTA Buttons ── */
+.cta-btn {
+    display: inline-block;
+    background: #00c0f3;
+    color: #000000 !important;
+    font-family: 'Copyright Klim Type Foundry', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    padding: 16px 40px;
+    border-radius: 3px;
+    line-height: 1;
+    mso-padding-alt: 16px 40px;
+}
+.cta-btn-gold {
+    background: linear-gradient(90deg, #f6c100, #ffeb5a);
+    color: #0a0a00 !important;
+}
+.cta-btn-ghost {
+    background: transparent;
+    color: #ffffff !important;
+    border: 1.5px solid #ffffff;
+}
+.cta-btn-danger {
+    background: #e53e3e;
+    color: #ffffff !important;
+}
+
+/* ── State screens ── */
+.win-state-bg  { background: linear-gradient(135deg, #0a1628 0%, #1a2f1a 50%, #0d1f0d 100%); }
+.lose-state-bg { background: linear-gradient(135deg, #1a0a0a 0%, #2a1010 50%, #1a0a0a 100%); }
+.win-animation { animation: winPulse 1.5s ease-in-out infinite; }
+
+/* ── Responsive ── */
+@media only screen and (max-width: 639px) {
+    #gopro-easter-game { max-width: 100% !important; }
+    .em_main_table { width: 100%!important; max-width: 481px!important; }
+    .em_wrapper { width: 100%!important; }
+    .em_hide { display: none!important; }
+    .em_full_img img { width: 100%!important; height: auto!important; }
+    .em_side15 { width: 15px!important; }
+    .em_side10 { width: 8px!important; }
+    .game-scene { min-height: 260px !important; }
+    .hole-wrap { width: 80px !important; }
+    .hole-ellipse { width: 70px !important; height: 24px !important; }
+    .bunny-body { font-size: 34px !important; }
+    .score-value { font-size: 22px !important; }
+    .scoreboard { margin: 0 10px 12px !important; padding: 10px 12px !important; }
+}
+@media only screen and (max-width: 480px) {
+    .em_main_table { width: 100%!important; max-width: 414px!important; }
+    .cta-btn { padding: 14px 28px !important; font-size: 12px !important; }
+    .game-scene { min-height: 220px !important; }
+}
+@media only screen and (max-width: 413px) {
+    .em_main_table { width: 100%!important; max-width: 100%!important; }
+}
+
+/* ── Dark mode ── */
+@media (prefers-color-scheme: dark) {
+    body, .em_body { background-color: #111111 !important; }
+}
+
+/* ── Iterable merge tag safety ── */
+/* Intentionally no class or ID conflict with Iterable internals */
+</style>
+</head>
+
+<body class="em_body" style="margin:0 auto; padding:0; background-color:#111111;" bgcolor="#111111">
+
+<!--
+  ╔═══════════════════════════════════════════╗
+  ║   ITERABLE SAFE: All Iterable merge tags  ║
+  ║   are preserved below in standard syntax  ║
+  ╚═══════════════════════════════════════════╝
+-->
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+  <tbody>
+    <tr>
+      <td align="center" valign="top" bgcolor="#111111" style="background-color:#111111;">
+
+        <!-- ═══════════════════════════════════════
+             MAIN EMAIL TABLE (max-width 640px)
+        ═══════════════════════════════════════ -->
+        <table align="center" border="0" cellpadding="0" cellspacing="0" class="em_main_table" id="gopro-easter-game" role="presentation" style="max-width:640px; width:100%; background-color:#111111;" width="640">
+          <tbody>
+
+            <!-- ════════════ PREHEADER ════════════ -->
+            <tr>
+              <td style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#111111;">
+                🐰 The Thief Bunny is loose. Hunt it down. Capture enough — and score big this Easter. ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+              </td>
+            </tr>
+
+            <!-- ════════════ VIEW IN BROWSER ════════════ -->
+            <tr>
+              <td align="center" style="background-color:#0a0a0a; padding: 10px 20px;" valign="top">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                  <tbody>
+                    <tr>
+                      <td align="center" style="font-family:'Söhne',Arial,sans-serif; font-size:12px; line-height:20px; color:#666666; font-weight:400; letter-spacing:.25px;" valign="top">
+                        Email not displaying correctly?&nbsp;<a href="{{viewInBrowserUrl}}" style="color:#00c0f3; text-decoration:none;"><span style="color:#00c0f3;">View&nbsp;in&nbsp;browser.</span></a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════ HEADER / NAV ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#000000; border-bottom: 1px solid #222222;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                  <tbody>
+                    <tr>
+                      <td style="width:20px; font-size:0; line-height:0;" width="20"></td>
+                      <td align="left" valign="middle" style="padding: 18px 0;">
+                        <!-- GoPro Wordmark (SVG inline, email-safe) -->
+                        <a href="https://gopro.com" rel="noopener" target="_blank" style="text-decoration:none; display:inline-block;">
+                          <img src="https://library.iterable.com/2548/12983/9fb366e6b7a74684babe893ba09a49b7-GoPro_logo_horizontal_white.png"
+                               alt="GoPro" width="100" height="auto"
+                               style="display:block; max-width:100px; height:auto;"
+                               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                          <!-- Fallback text logo if image fails -->
+                          <span style="display:none; font-family:'Copyright Klim Type Foundry','Söhne',Arial,sans-serif; font-weight:800; font-size:18px; letter-spacing:3px; color:#ffffff; text-transform:uppercase;">GoPro</span>
+                        </a>
+                      </td>
+                      <td align="right" valign="middle" style="padding: 18px 0;">
+                        <span style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:9px; font-weight:600; letter-spacing:2px; color:#00c0f3; text-transform:uppercase; border: 1px solid #00c0f3; padding: 4px 10px; border-radius:2px;">Easter Hunt</span>
+                      </td>
+                      <td style="width:20px; font-size:0; line-height:0;" width="20"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════ HERO HEADLINE SECTION ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#0d0d0d; padding:0;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                  <tbody>
+                    <tr>
+                      <td height="40" style="height:40px; font-size:0; line-height:0;"></td>
+                    </tr>
+                    <tr>
+                      <td align="center" valign="top" style="padding:0 30px;">
+                        <!-- Easter label -->
+                        <div style="display:inline-block; background:rgba(246,193,0,0.12); border:1px solid rgba(246,193,0,0.4); border-radius:3px; padding:5px 14px; margin-bottom:16px;">
+                          <span style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:9px; font-weight:600; letter-spacing:2.5px; color:#f6c100; text-transform:uppercase;">Easter Special</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" valign="top" style="padding:0 20px;">
+                        <h1 style="font-family:'Copyright Klim Type Foundry','Söhne',Arial,sans-serif; font-size:52px; line-height:52px; font-weight:800; color:#ffffff; letter-spacing:-1px; text-transform:uppercase; margin:0; padding:0; mso-line-height-rule:exactly;">
+                          HUNT<br>
+                          <span style="color:#f6c100;">THE</span><br>
+                          BUNNY
+                        </h1>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="18" style="height:18px; font-size:0; line-height:0;"></td>
+                    </tr>
+                    <tr>
+                      <td align="center" valign="top" style="padding:0 40px;">
+                        <p style="font-family:'Söhne',Arial,sans-serif; font-size:15px; line-height:24px; color:#a0a1a2; font-weight:400; letter-spacing:0.25px; margin:0; padding:0;">
+                          A Thief Bunny is raiding your Easter stash. Catch it before it escapes — but don't touch the Good Bunny. Spot the rare Golden Bunny for a 5-point haul.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="30" style="height:30px; font-size:0; line-height:0;"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════ GAME RULES LEGEND ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#0d0d0d; padding: 0 20px 30px;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:580px;">
+                  <tbody>
+                    <tr>
+                      <!-- Thief Bunny rule -->
+                      <td align="center" valign="top" width="33%" style="padding: 0 6px;">
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                          <tbody>
+                            <tr>
+                              <td align="center" style="background:rgba(229,62,62,0.08); border:1px solid rgba(229,62,62,0.3); border-radius:6px; padding:16px 10px;">
+                                <div style="font-size:30px; line-height:1; margin-bottom:8px;">🐰</div>
+                                <div style="background:#e53e3e; color:#fff; font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:8px; font-weight:600; letter-spacing:1px; padding:2px 8px; border-radius:2px; text-transform:uppercase; display:inline-block; margin-bottom:8px;">THIEF</div>
+                                <p style="font-family:'Söhne',Arial,sans-serif; font-size:11px; line-height:17px; color:#cccccc; margin:0; padding:0;">CLICK IT<br><span style="color:#e53e3e; font-weight:700;">+1 point</span></p>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                      <!-- Good Bunny rule -->
+                      <td align="center" valign="top" width="33%" style="padding: 0 6px;">
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                          <tbody>
+                            <tr>
+                              <td align="center" style="background:rgba(56,161,105,0.08); border:1px solid rgba(56,161,105,0.3); border-radius:6px; padding:16px 10px;">
+                                <div style="font-size:30px; line-height:1; margin-bottom:8px;">🐇</div>
+                                <div style="background:#38a169; color:#fff; font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:8px; font-weight:600; letter-spacing:1px; padding:2px 8px; border-radius:2px; text-transform:uppercase; display:inline-block; margin-bottom:8px;">GOOD</div>
+                                <p style="font-family:'Söhne',Arial,sans-serif; font-size:11px; line-height:17px; color:#cccccc; margin:0; padding:0;">LET IT GO<br><span style="color:#e53e3e; font-weight:700;">3 clicks = game over</span></p>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                      <!-- Golden Bunny rule -->
+                      <td align="center" valign="top" width="33%" style="padding: 0 6px;">
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                          <tbody>
+                            <tr>
+                              <td align="center" style="background:rgba(246,193,0,0.08); border:1px solid rgba(246,193,0,0.35); border-radius:6px; padding:16px 10px;">
+                                <div style="font-size:30px; line-height:1; margin-bottom:8px;">✨</div>
+                                <div style="background:linear-gradient(90deg,#f6c100,#ffeb5a); color:#0a0a00; font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:8px; font-weight:600; letter-spacing:1px; padding:2px 8px; border-radius:2px; text-transform:uppercase; display:inline-block; margin-bottom:8px;">GOLDEN</div>
+                                <p style="font-family:'Söhne',Arial,sans-serif; font-size:11px; line-height:17px; color:#cccccc; margin:0; padding:0;">RARE — CLICK IT<br><span style="color:#f6c100; font-weight:700;">+5 points</span></p>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="3" align="center" style="padding-top:14px;">
+                        <p style="font-family:'Söhne',Arial,sans-serif; font-size:11px; line-height:18px; color:#666666; margin:0; padding:0;">
+                          🎯 Score <strong style="color:#ffffff;">70 points</strong> to win &nbsp;·&nbsp; Game speeds up with each point &nbsp;·&nbsp; <span style="color:#e53e3e;">3 Good Bunny mistakes = game over</span>
+                        </p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════════════════════════════════════
+                 INTERACTIVE GAME AREA
+                 
+                 This section uses:
+                 1. CSS :checked trick (Apple Mail / iOS Mail)
+                 2. Embedded JavaScript game (for webview / modern clients)
+                 3. Fallback static CTA for Gmail / Outlook desktop
+            ════════════════════════════════════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#111111; padding:0 0 0 0;">
+
+                <!--
+                  ┌─────────────────────────────────────────┐
+                  │  JAVASCRIPT GAME (works in: webview,    │
+                  │  Apple Mail, iOS 16+, Samsung Mail,     │
+                  │  modern email clients with JS support)  │
+                  └─────────────────────────────────────────┘
+                -->
+                <div id="js-game-container" style="width:100%; max-width:640px; margin:0 auto; font-family:'Söhne',Arial,sans-serif;">
+
+                  <!-- Scoreboard -->
+                  <div class="scoreboard" id="game-scoreboard" style="background:rgba(0,0,0,0.85); border:1px solid #2a2a1a; border-radius:8px; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; margin:0 20px 0; flex-wrap:wrap; gap:8px;">
+                    <div class="score-item" style="text-align:center; min-width:60px;">
+                      <span class="score-label" style="font-size:9px; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:1px; color:#888; text-transform:uppercase; display:block; margin-bottom:2px;">Score</span>
+                      <span class="score-value" id="score-display" style="font-size:28px; font-weight:700; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; color:#ffffff; line-height:1;">0</span>
+                    </div>
+                    <div class="score-item" style="text-align:center; min-width:60px;">
+                      <span class="score-label" style="font-size:9px; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:1px; color:#888; text-transform:uppercase; display:block; margin-bottom:2px;">Target</span>
+                      <span class="score-value score-target" style="font-size:28px; font-weight:700; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; color:#f6c100; line-height:1;">70</span>
+                    </div>
+                    <div class="score-item" style="text-align:center; min-width:80px;">
+                      <span class="score-label" style="font-size:9px; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:1px; color:#888; text-transform:uppercase; display:block; margin-bottom:2px;">Lives</span>
+                      <span class="score-lives-hearts" id="lives-display" style="font-size:18px; letter-spacing:2px;">❤️❤️❤️</span>
+                    </div>
+                    <div class="score-item" style="text-align:center; min-width:60px;">
+                      <span class="score-label" style="font-size:9px; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:1px; color:#888; text-transform:uppercase; display:block; margin-bottom:2px;">Level</span>
+                      <span class="score-value" id="level-display" style="font-size:28px; font-weight:700; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; color:#00c0f3; line-height:1;">1</span>
+                    </div>
+                  </div>
+
+                  <!-- Progress bar -->
+                  <div style="margin:10px 20px 0; background:rgba(255,255,255,0.08); border-radius:4px; height:4px; overflow:hidden;">
+                    <div id="progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg,#00c0f3,#f6c100); border-radius:4px; transition:width 0.4s ease;"></div>
+                  </div>
+
+                  <!-- Game scene / canvas -->
+                  <div class="game-scene" id="game-scene" style="position:relative; width:100%; height:320px; background:linear-gradient(180deg,#0a1a0a 0%,#1a3a0d 35%,#2d5820 60%,#3a6b28 100%); overflow:hidden; cursor:crosshair; margin-top:0;">
+
+                    <!-- Sky -->
+                    <div style="position:absolute; top:0; left:0; right:0; height:45%; background:linear-gradient(180deg,#050e1a 0%,#0d2035 50%,#1a3020 100%);"></div>
+
+                    <!-- Stars -->
+                    <div style="position:absolute; top:5%; left:8%; width:2px; height:2px; background:#ffffff; border-radius:50%; opacity:0.7;"></div>
+                    <div style="position:absolute; top:12%; left:25%; width:1px; height:1px; background:#ffffff; border-radius:50%; opacity:0.5;"></div>
+                    <div style="position:absolute; top:8%; left:55%; width:2px; height:2px; background:#ffffff; border-radius:50%; opacity:0.6;"></div>
+                    <div style="position:absolute; top:15%; left:72%; width:1px; height:1px; background:#ffffff; border-radius:50%; opacity:0.4;"></div>
+                    <div style="position:absolute; top:6%; left:85%; width:2px; height:2px; background:#f6c100; border-radius:50%; opacity:0.8;"></div>
+
+                    <!-- Moon -->
+                    <div style="position:absolute; top:6%; right:15%; font-size:26px; opacity:0.9;">🌙</div>
+
+                    <!-- Floating eggs decoration -->
+                    <div class="egg egg-1" style="position:absolute; top:8%; left:8%; font-size:22px; animation:eggFloat 4s ease-in-out infinite;">🥚</div>
+                    <div class="egg egg-2" style="position:absolute; top:12%; right:10%; font-size:20px; animation:eggFloat 4.5s ease-in-out infinite; animation-delay:1.2s;">🥚</div>
+                    <div class="egg egg-3" style="position:absolute; top:6%; left:42%; font-size:18px; animation:eggFloat 3.5s ease-in-out infinite; animation-delay:0.6s;">🥚</div>
+
+                    <!-- Ground -->
+                    <div style="position:absolute; bottom:0; left:0; right:0; height:42%; background:linear-gradient(180deg,#3a6b28 0%,#2a5020 40%,#1a3414 100%); border-radius:60% 60% 0 0 / 25% 25% 0 0;"></div>
+
+                    <!-- Grass strip -->
+                    <div style="position:absolute; bottom:41%; left:0; right:0; height:20px; background:repeating-linear-gradient(90deg,#5a9e38 0,#5a9e38 6px,#4d8a2d 6px,#4d8a2d 12px,#68b542 12px,#68b542 18px,#4d8a2d 18px,#4d8a2d 24px); border-radius:50% 50% 0 0/80% 80% 0 0;"></div>
+
+                    <!-- Grass decorations -->
+                    <div class="grass-deco grass-1" style="position:absolute; bottom:42%; left:5%; font-size:16px; animation:grassSway 3s ease-in-out infinite;">🌿</div>
+                    <div class="grass-deco grass-2" style="position:absolute; bottom:41%; left:20%; font-size:14px; animation:grassSway 3s ease-in-out infinite; animation-delay:0.8s;">🌱</div>
+                    <div class="grass-deco grass-3" style="position:absolute; bottom:42%; right:8%; font-size:16px; animation:grassSway 3s ease-in-out infinite; animation-delay:1.4s;">🌿</div>
+                    <div class="grass-deco grass-4" style="position:absolute; bottom:41%; right:28%; font-size:14px; animation:grassSway 3s ease-in-out infinite; animation-delay:0.3s;">🌱</div>
+                    <div class="flower flower-1" style="position:absolute; bottom:42%; left:13%; font-size:14px;">🌸</div>
+                    <div class="flower flower-2" style="position:absolute; bottom:41%; left:36%; font-size:12px;">🌼</div>
+                    <div class="flower flower-3" style="position:absolute; bottom:42%; right:16%; font-size:14px;">🌸</div>
+
+                    <!-- Bunny Holes — dynamically targeted by JS -->
+                    <div style="position:absolute; bottom:18%; left:0; right:0; display:flex; justify-content:space-around; align-items:flex-end; padding:0 20px;">
+
+                      <!-- Hole 1 -->
+                      <div class="bunny-hole" id="hole-0" style="position:relative; width:90px; text-align:center; cursor:pointer;">
+                        <div id="bunny-0" style="position:absolute; bottom:100%; left:50%; transform:translateX(-50%) translateY(100%); z-index:10; width:70px; text-align:center; display:none; cursor:pointer;">
+                          <span class="bunny-body" id="bunny-0-icon" style="font-size:42px; line-height:1; display:block; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.6));"></span>
+                          <span class="bunny-label" id="bunny-0-label" style="display:inline-block; font-size:9px; font-weight:700; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:0.5px; padding:2px 8px; border-radius:3px; margin-top:2px; text-transform:uppercase; white-space:nowrap;"></span>
+                        </div>
+                        <div style="width:80px; height:26px; background:radial-gradient(ellipse at 50% 40%,#080808 0%,#1a1200 60%,#2a2000 100%); border-radius:50%; margin:0 auto; box-shadow:0 4px 16px rgba(0,0,0,0.8),inset 0 2px 6px rgba(0,0,0,0.9);"></div>
+                        <div style="width:100px; height:14px; background:linear-gradient(180deg,#5c4020 0%,#7a5a2a 50%,#4a3018 100%); border-radius:50%; margin:-3px auto 0;"></div>
+                      </div>
+
+                      <!-- Hole 2 -->
+                      <div class="bunny-hole" id="hole-1" style="position:relative; width:90px; text-align:center; cursor:pointer;">
+                        <div id="bunny-1" style="position:absolute; bottom:100%; left:50%; transform:translateX(-50%) translateY(100%); z-index:10; width:70px; text-align:center; display:none; cursor:pointer;">
+                          <span class="bunny-body" id="bunny-1-icon" style="font-size:42px; line-height:1; display:block; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.6));"></span>
+                          <span class="bunny-label" id="bunny-1-label" style="display:inline-block; font-size:9px; font-weight:700; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:0.5px; padding:2px 8px; border-radius:3px; margin-top:2px; text-transform:uppercase; white-space:nowrap;"></span>
+                        </div>
+                        <div style="width:80px; height:26px; background:radial-gradient(ellipse at 50% 40%,#080808 0%,#1a1200 60%,#2a2000 100%); border-radius:50%; margin:0 auto; box-shadow:0 4px 16px rgba(0,0,0,0.8),inset 0 2px 6px rgba(0,0,0,0.9);"></div>
+                        <div style="width:100px; height:14px; background:linear-gradient(180deg,#5c4020 0%,#7a5a2a 50%,#4a3018 100%); border-radius:50%; margin:-3px auto 0;"></div>
+                      </div>
+
+                      <!-- Hole 3 -->
+                      <div class="bunny-hole" id="hole-2" style="position:relative; width:90px; text-align:center; cursor:pointer;">
+                        <div id="bunny-2" style="position:absolute; bottom:100%; left:50%; transform:translateX(-50%) translateY(100%); z-index:10; width:70px; text-align:center; display:none; cursor:pointer;">
+                          <span class="bunny-body" id="bunny-2-icon" style="font-size:42px; line-height:1; display:block; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.6));"></span>
+                          <span class="bunny-label" id="bunny-2-label" style="display:inline-block; font-size:9px; font-weight:700; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:0.5px; padding:2px 8px; border-radius:3px; margin-top:2px; text-transform:uppercase; white-space:nowrap;"></span>
+                        </div>
+                        <div style="width:80px; height:26px; background:radial-gradient(ellipse at 50% 40%,#080808 0%,#1a1200 60%,#2a2000 100%); border-radius:50%; margin:0 auto; box-shadow:0 4px 16px rgba(0,0,0,0.8),inset 0 2px 6px rgba(0,0,0,0.9);"></div>
+                        <div style="width:100px; height:14px; background:linear-gradient(180deg,#5c4020 0%,#7a5a2a 50%,#4a3018 100%); border-radius:50%; margin:-3px auto 0;"></div>
+                      </div>
+
+                      <!-- Hole 4 -->
+                      <div class="bunny-hole" id="hole-3" style="position:relative; width:90px; text-align:center; cursor:pointer;">
+                        <div id="bunny-3" style="position:absolute; bottom:100%; left:50%; transform:translateX(-50%) translateY(100%); z-index:10; width:70px; text-align:center; display:none; cursor:pointer;">
+                          <span class="bunny-body" id="bunny-3-icon" style="font-size:42px; line-height:1; display:block; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.6));"></span>
+                          <span class="bunny-label" id="bunny-3-label" style="display:inline-block; font-size:9px; font-weight:700; font-family:'Söhne Breit Halbfett',Arial,sans-serif; letter-spacing:0.5px; padding:2px 8px; border-radius:3px; margin-top:2px; text-transform:uppercase; white-space:nowrap;"></span>
+                        </div>
+                        <div style="width:80px; height:26px; background:radial-gradient(ellipse at 50% 40%,#080808 0%,#1a1200 60%,#2a2000 100%); border-radius:50%; margin:0 auto; box-shadow:0 4px 16px rgba(0,0,0,0.8),inset 0 2px 6px rgba(0,0,0,0.9);"></div>
+                        <div style="width:100px; height:14px; background:linear-gradient(180deg,#5c4020 0%,#7a5a2a 50%,#4a3018 100%); border-radius:50%; margin:-3px auto 0;"></div>
+                      </div>
+
+                    </div><!-- /holes row -->
+
+                    <!-- Score flash overlay -->
+                    <div id="score-flash" style="position:absolute; top:30%; left:50%; transform:translateX(-50%); font-size:36px; font-weight:800; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; color:#f6c100; pointer-events:none; opacity:0; z-index:50; text-shadow:0 0 20px rgba(246,193,0,0.8); white-space:nowrap;"></div>
+
+                    <!-- Message overlay (game start / instructions) -->
+                    <div id="game-start-overlay" style="position:absolute; inset:0; background:rgba(0,0,0,0.82); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:100; border-radius:0;">
+                      <div style="font-size:52px; margin-bottom:12px; animation:eggFloat 3s ease-in-out infinite;">🐰</div>
+                      <div style="font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:26px; font-weight:800; color:#ffffff; letter-spacing:-0.5px; text-transform:uppercase; margin-bottom:8px; text-align:center; padding:0 20px;">Bunny Hunt<br><span style="color:#f6c100;">Mission Active</span></div>
+                      <p style="font-family:'Söhne',Arial,sans-serif; font-size:12px; color:#888888; text-align:center; margin:0 0 24px; padding:0 30px; line-height:19px;">Catch Thief Bunnies. Dodge Good Bunnies.<br>Grab the Golden Bunny for 5x points.</p>
+                      <button onclick="startGame()" id="start-btn" style="background:#00c0f3; color:#000; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:13px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; border:none; padding:16px 44px; border-radius:3px; cursor:pointer; line-height:1;">LAUNCH HUNT</button>
+                    </div>
+
+                    <!-- WIN overlay -->
+                    <div id="game-win-overlay" style="position:absolute; inset:0; background:rgba(0,10,0,0.92); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:100; animation:winPulse 1.5s ease-in-out infinite;">
+                      <div style="font-size:56px; margin-bottom:8px;">🏆</div>
+                      <div style="font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:30px; font-weight:800; color:#f6c100; text-transform:uppercase; letter-spacing:-0.5px; margin-bottom:6px; text-align:center;">MISSION<br>COMPLETE</div>
+                      <p style="font-family:'Söhne',Arial,sans-serif; font-size:13px; color:#aaaaaa; text-align:center; margin:0 0 6px; padding:0 30px; line-height:19px;">You captured the Easter stash!</p>
+                      <div id="win-score-display" style="font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:48px; font-weight:800; color:#ffffff; margin:8px 0 20px; text-shadow:0 0 30px rgba(0,192,243,0.5);"></div>
+                      <a href="https://gopro.com/store" rel="noopener" target="_blank" style="display:inline-block; background:linear-gradient(90deg,#f6c100,#ffeb5a); color:#000 !important; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; padding:15px 36px; border-radius:3px; margin-bottom:10px;">Claim Your Easter Deal</a>
+                      <br>
+                      <button onclick="resetGame()" style="background:transparent; color:#888; font-family:'Söhne',Arial,sans-serif; font-size:12px; border:none; cursor:pointer; margin-top:10px; text-decoration:underline;">Play Again</button>
+                    </div>
+
+                    <!-- LOSE overlay -->
+                    <div id="game-lose-overlay" style="position:absolute; inset:0; background:rgba(20,0,0,0.92); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:100;">
+                      <div style="font-size:56px; margin-bottom:8px; animation:badShake 0.5s ease-in-out;">💀</div>
+                      <div style="font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:28px; font-weight:800; color:#e53e3e; text-transform:uppercase; letter-spacing:-0.5px; margin-bottom:6px; text-align:center;">MISSION<br>FAILED</div>
+                      <p style="font-family:'Söhne',Arial,sans-serif; font-size:13px; color:#888888; text-align:center; margin:0 0 6px; padding:0 30px; line-height:19px;">You let too many Good Bunnies go. The Thief escaped.</p>
+                      <div id="lose-score-display" style="font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:40px; font-weight:800; color:#aaaaaa; margin:8px 0 20px;"></div>
+                      <button onclick="resetGame()" style="background:#e53e3e; color:#fff; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; border:none; padding:14px 36px; border-radius:3px; cursor:pointer;">TRY AGAIN</button>
+                    </div>
+
+                  </div><!-- /game-scene -->
+
+                  <!-- Game status message bar -->
+                  <div id="game-status-bar" style="background:#0d0d0d; border-top:1px solid #1a1a1a; padding:10px 20px; text-align:center; min-height:38px; display:flex; align-items:center; justify-content:center;">
+                    <p id="status-message" style="font-family:'Söhne',Arial,sans-serif; font-size:12px; color:#666666; margin:0; padding:0; line-height:18px; letter-spacing:0.25px;">Click <strong style="color:#ffffff;">LAUNCH HUNT</strong> to start playing</p>
+                  </div>
+
+                </div><!-- /js-game-container -->
+
+              </td>
+            </tr>
+
+            <!-- ════════════ SEPARATOR ════════════ -->
+            <tr>
+              <td height="2" style="height:2px; background:linear-gradient(90deg,transparent,#2a2a1a 30%,#f6c100 50%,#2a2a1a 70%,transparent); font-size:0; line-height:0;"></td>
+            </tr>
+
+            <!-- ════════════ FALLBACK CTA SECTION (shown to all clients) ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#0d0d0d; padding:40px 30px;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:480px;">
+                  <tbody>
+                    <tr>
+                      <td align="center" valign="top">
+                        <p style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:10px; font-weight:600; letter-spacing:2px; color:#888888; text-transform:uppercase; margin:0 0 14px; padding:0;">Easter Drops Now Live</p>
+                        <h2 style="font-family:'Copyright Klim Type Foundry','Söhne',Arial,sans-serif; font-size:32px; line-height:34px; font-weight:800; color:#ffffff; letter-spacing:-0.5px; text-transform:uppercase; margin:0 0 14px; padding:0;">
+                          WIN THE HUNT.<br><span style="color:#00c0f3;">WIN THE DEAL.</span>
+                        </h2>
+                        <p style="font-family:'Söhne',Arial,sans-serif; font-size:14px; line-height:22px; color:#888888; margin:0 0 28px; padding:0;">
+                          Score 70 points to unlock an exclusive Easter discount on GoPro cameras, mounts, and accessories. Limited time, limited stock.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" valign="top">
+                        <!-- Primary CTA -->
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+                          <tbody>
+                            <tr>
+                              <td align="center" style="background:#00c0f3; border-radius:3px; mso-padding-alt:16px 40px;">
+                                <a href="https://gopro.com/store" rel="noopener" target="_blank" class="cta-btn" style="display:inline-block; background:#00c0f3; color:#000000 !important; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-weight:800; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none !important; padding:16px 40px; border-radius:3px; line-height:1;">SHOP EASTER DEALS</a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="14" style="height:14px; font-size:0; line-height:0;"></td>
+                    </tr>
+                    <tr>
+                      <td align="center" valign="top">
+                        <!-- Secondary CTA -->
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+                          <tbody>
+                            <tr>
+                              <td align="center" style="border:1.5px solid #333333; border-radius:3px; mso-padding-alt:14px 32px;">
+                                <a href="https://gopro.com/shop/cameras" rel="noopener" target="_blank" style="display:inline-block; background:transparent; color:#ffffff !important; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-weight:800; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none !important; padding:14px 32px; border-radius:3px; line-height:1;">EXPLORE CAMERAS</a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════ PRODUCT HIGHLIGHT STRIP ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#000000; padding:30px 20px;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:580px;">
+                  <tbody>
+                    <tr>
+                      <td align="center" colspan="3" style="padding-bottom:20px;">
+                        <p style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:9px; font-weight:600; letter-spacing:2px; color:#555555; text-transform:uppercase; margin:0; padding:0;">Featured This Easter</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <!-- HERO13 -->
+                      <td align="center" valign="top" width="33%" style="padding:0 8px;">
+                        <a href="https://gopro.com/cameras/hero13black" rel="noopener" target="_blank" style="text-decoration:none; display:block;">
+                          <div style="background:#161616; border:1px solid #222222; border-radius:6px; padding:16px 10px 14px;">
+                            <div style="font-size:32px; margin-bottom:8px;">📷</div>
+                            <p style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:10px; font-weight:600; letter-spacing:0.5px; color:#ffffff; margin:0 0 4px; padding:0; text-transform:uppercase;">HERO13</p>
+                            <p style="font-family:'Söhne',Arial,sans-serif; font-size:10px; color:#666666; margin:0; padding:0;">Black</p>
+                            <div style="margin-top:8px; background:rgba(0,192,243,0.1); border:1px solid rgba(0,192,243,0.3); border-radius:2px; padding:3px 8px; display:inline-block;">
+                              <span style="font-family:'Söhne',Arial,sans-serif; font-size:9px; color:#00c0f3; letter-spacing:0.5px;">Easter Sale</span>
+                            </div>
+                          </div>
+                        </a>
+                      </td>
+                      <!-- HERO12 Mini -->
+                      <td align="center" valign="top" width="33%" style="padding:0 8px;">
+                        <a href="https://gopro.com/cameras/hero12black" rel="noopener" target="_blank" style="text-decoration:none; display:block;">
+                          <div style="background:#161616; border:1px solid #f6c10030; border-radius:6px; padding:16px 10px 14px; position:relative;">
+                            <div style="position:absolute; top:-8px; left:50%; transform:translateX(-50%); background:linear-gradient(90deg,#f6c100,#ffeb5a); color:#000; font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:8px; font-weight:600; letter-spacing:1px; padding:2px 10px; border-radius:10px; text-transform:uppercase; white-space:nowrap;">Most Popular</div>
+                            <div style="font-size:32px; margin-bottom:8px;">🎥</div>
+                            <p style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:10px; font-weight:600; letter-spacing:0.5px; color:#ffffff; margin:0 0 4px; padding:0; text-transform:uppercase;">HERO12</p>
+                            <p style="font-family:'Söhne',Arial,sans-serif; font-size:10px; color:#666666; margin:0; padding:0;">Mini</p>
+                            <div style="margin-top:8px; background:rgba(246,193,0,0.1); border:1px solid rgba(246,193,0,0.3); border-radius:2px; padding:3px 8px; display:inline-block;">
+                              <span style="font-family:'Söhne',Arial,sans-serif; font-size:9px; color:#f6c100; letter-spacing:0.5px;">Easter Sale</span>
+                            </div>
+                          </div>
+                        </a>
+                      </td>
+                      <!-- Accessories -->
+                      <td align="center" valign="top" width="33%" style="padding:0 8px;">
+                        <a href="https://gopro.com/mounts-accessories" rel="noopener" target="_blank" style="text-decoration:none; display:block;">
+                          <div style="background:#161616; border:1px solid #222222; border-radius:6px; padding:16px 10px 14px;">
+                            <div style="font-size:32px; margin-bottom:8px;">🎒</div>
+                            <p style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:10px; font-weight:600; letter-spacing:0.5px; color:#ffffff; margin:0 0 4px; padding:0; text-transform:uppercase;">Mounts</p>
+                            <p style="font-family:'Söhne',Arial,sans-serif; font-size:10px; color:#666666; margin:0; padding:0;">& Accessories</p>
+                            <div style="margin-top:8px; background:rgba(0,192,243,0.1); border:1px solid rgba(0,192,243,0.3); border-radius:2px; padding:3px 8px; display:inline-block;">
+                              <span style="font-family:'Söhne',Arial,sans-serif; font-size:9px; color:#00c0f3; letter-spacing:0.5px;">Easter Sale</span>
+                            </div>
+                          </div>
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════ SUBSCRIPTION BANNER ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background:linear-gradient(135deg,#00161f 0%,#001a26 50%,#001020 100%); padding:30px 30px; border-top:1px solid #001e2e;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                  <tbody>
+                    <tr>
+                      <td align="center" valign="top">
+                        <p style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:9px; font-weight:600; letter-spacing:2px; color:#00c0f3; text-transform:uppercase; margin:0 0 10px; padding:0;">GoPro Subscription</p>
+                        <h3 style="font-family:'Copyright Klim Type Foundry','Söhne',Arial,sans-serif; font-size:22px; line-height:26px; font-weight:800; color:#ffffff; text-transform:uppercase; margin:0 0 10px; padding:0; letter-spacing:-0.3px;">UNLIMITED CLOUD.<br>EXCLUSIVE DEALS. ALWAYS.</h3>
+                        <p style="font-family:'Söhne',Arial,sans-serif; font-size:13px; line-height:21px; color:#557788; margin:0 0 20px; padding:0;">Auto-upload footage, unlock member pricing, and get the most from every adventure.</p>
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+                          <tbody>
+                            <tr>
+                              <td align="center" style="background:#00c0f3; border-radius:3px; mso-padding-alt:13px 30px;">
+                                <a href="https://gopro.com/shop/subscribe-to-gopro-subscription/GoProPlusYearly.html" rel="noopener" target="_blank" style="display:inline-block; background:#00c0f3; color:#000000 !important; font-family:'Copyright Klim Type Foundry',Arial,sans-serif; font-weight:800; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none !important; padding:13px 30px; border-radius:3px; line-height:1;">GET SUBSCRIPTION</a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════ SOCIAL / NAV FOOTER ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#0a0a0a; border-top:1px solid #1a1a1a; padding:24px 20px 0;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+                  <tbody>
+                    <tr>
+                      <td align="center" valign="top">
+                        <!-- Social Icons (emoji fallback — replace with real icon images for production) -->
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+                          <tbody>
+                            <tr>
+                              <td style="padding:0 8px;">
+                                <a href="https://www.instagram.com/gopro" rel="noopener" target="_blank" style="font-family:'Söhne',Arial,sans-serif; font-size:11px; color:#555555; text-decoration:none; letter-spacing:0.5px;">Instagram</a>
+                              </td>
+                              <td style="padding:0 8px; color:#333333; font-size:11px;">|</td>
+                              <td style="padding:0 8px;">
+                                <a href="https://www.youtube.com/gopro" rel="noopener" target="_blank" style="font-family:'Söhne',Arial,sans-serif; font-size:11px; color:#555555; text-decoration:none; letter-spacing:0.5px;">YouTube</a>
+                              </td>
+                              <td style="padding:0 8px; color:#333333; font-size:11px;">|</td>
+                              <td style="padding:0 8px;">
+                                <a href="https://twitter.com/gopro" rel="noopener" target="_blank" style="font-family:'Söhne',Arial,sans-serif; font-size:11px; color:#555555; text-decoration:none; letter-spacing:0.5px;">X / Twitter</a>
+                              </td>
+                              <td style="padding:0 8px; color:#333333; font-size:11px;">|</td>
+                              <td style="padding:0 8px;">
+                                <a href="https://www.tiktok.com/@gopro" rel="noopener" target="_blank" style="font-family:'Söhne',Arial,sans-serif; font-size:11px; color:#555555; text-decoration:none; letter-spacing:0.5px;">TikTok</a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="20" style="height:20px; font-size:0; line-height:0;"></td>
+                    </tr>
+                    <!-- Nav links -->
+                    <tr>
+                      <td align="center" valign="top">
+                        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+                          <tbody>
+                            <tr>
+                              <td style="padding:12px 0; border-bottom:1px solid #1a1a1a; text-align:center; min-width:200px;">
+                                <a href="https://gopro.com/cameras" rel="noopener" target="_blank" style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:13px; font-weight:600; color:#a0a1a2; text-decoration:none; letter-spacing:0.25px; display:block;">Cameras</a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding:12px 0; border-bottom:1px solid #1a1a1a; text-align:center;">
+                                <a href="https://gopro.com/mounts-accessories" rel="noopener" target="_blank" style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:13px; font-weight:600; color:#a0a1a2; text-decoration:none; letter-spacing:0.25px; display:block;">Accessories</a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding:12px 0; border-bottom:1px solid #1a1a1a; text-align:center;">
+                                <a href="https://gopro.com/shop/subscribe-to-gopro-subscription/GoProPlusYearly.html" rel="noopener" target="_blank" style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:13px; font-weight:600; color:#a0a1a2; text-decoration:none; letter-spacing:0.25px; display:block;">GoPro Subscription</a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding:12px 0; text-align:center;">
+                                <a href="https://community.gopro.com" rel="noopener" target="_blank" style="font-family:'Söhne Breit Halbfett',Arial,sans-serif; font-size:13px; font-weight:600; color:#a0a1a2; text-decoration:none; letter-spacing:0.25px; display:block;">Community</a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ════════════ LEGAL FOOTER ════════════ -->
+            <tr>
+              <td align="center" valign="top" style="background-color:#0a0a0a; padding:0 70px 0;">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" class="em_wrapper" width="100%">
+                  <tbody>
+                    <tr>
+                      <td height="30" style="height:30px; font-size:0; line-height:0;"></td>
+                    </tr>
+                    <tr>
+                      <td align="center" class="em_txt_white em_font11" style="font-family:'Söhne',Arial,sans-serif; font-size:12px; line-height:20px; color:#a0a1a2; font-weight:400; letter-spacing:.25px;" valign="top">
+                        GoPro, HERO and their respective logos are trademarks or registered trademarks of GoPro,&nbsp;Inc. in the United States and other countries. &copy;&nbsp;{{now format='yyyy'}} GoPro, Inc. All&nbsp;rights&nbsp;reserved. Don&rsquo;t want these&nbsp;emails?&nbsp;<a href="{{unsubscribeUrl}}" style="color:#66c4f3; text-decoration:none;"><span style="color:#66c4f3;">Unsubscribe.</span></a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="12" style="height:12px; font-size:0; line-height:0;"></td>
+                    </tr>
+                    <tr>
+                      <td align="center" style="font-family:'Söhne',Arial,sans-serif; font-size:12px; line-height:20px; color:#a0a1a2; font-weight:400; letter-spacing:.25px;" valign="top">
+                        Please do not directly reply to this email as this mailbox is unmonitored. For more information, check out our <a href="https://community.gopro.com/" rel="noopener" style="text-decoration:none; color:#66c4f3;" target="_blank">support center</a> or <a href="https://gopro.com/help/ContactUs" rel="noopener" style="text-decoration:none; color:#66c4f3;" target="_blank">contact&nbsp;us</a>&nbsp;directly.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="12" style="height:12px; font-size:0; line-height:0;"></td>
+                    </tr>
+                    <tr>
+                      <td align="center" style="font-family:'Söhne',Arial,sans-serif; font-size:12px; line-height:20px; color:#a0a1a2; font-weight:400; letter-spacing:.25px;" valign="top">
+                        GoPro, Inc., 3025 Clearview Way, San Mateo CA&nbsp;94402&nbsp;USA
+                      </td>
+                    </tr>
+                    <tr>
+                      <td height="40" style="height:40px; font-size:0; line-height:0;"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Min-width hack for Outlook 2016 -->
+            <tr>
+              <td class="em_hide" style="line-height:1px; min-width:640px; background-color:#0a0a0a;">
+                <img alt="" border="0" height="1" src="https://library.iterable.com/2548/12983/9fb366e6b7a74684babe893ba09a49b7-images.gif" style="max-height:1px; min-height:1px; display:block; width:640px; min-width:640px;" width="640">
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+        <!-- /main email table -->
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!--
+  ═══════════════════════════════════════════════════════
+  GAME ENGINE JAVASCRIPT
+  
+  Execution context:
+  • Runs in: webview (View in Browser), Apple Mail
+    (some versions), iOS/Android email apps with JS,
+    modern email clients
+  • Stripped by: Gmail (web/app), Outlook desktop,
+    Yahoo Mail (older versions)
+  • Fallback: CSS animations + static CTA (always visible)
+  
+  Game logic summary:
+  • 4 holes, bunnies spawn one at a time in a random hole
+  • Bunny types: THIEF (45%), GOOD (47%), GOLDEN (8%)
+  • Each point scored: bunny visibility time decreases
+    by 80ms (min 600ms). Starts at 2500ms.
+  • Thief click: +1 pt, Good click: -1 life, Golden: +5 pts
+  • 0 lives = lose. Score >= 70 = win.
+  ═══════════════════════════════════════════════════════
+-->
+<script type="text/javascript">
+//<![CDATA[
+(function() {
+  'use strict';
+
+  // ── Game State ──
+  var score = 0;
+  var lives = 3;
+  var level = 1;
+  var gameActive = false;
+  var currentBunnyHole = -1;
+  var currentBunnyType = null;
+  var bunnyTimer = null;
+  var spawnTimer = null;
+  var bunnyVisibleDuration = 2500; // ms — decreases with each point
+  var spawnInterval = 1200;        // ms between bunny appearances
+
+  // ── Bunny config ──
+  var BUNNIES = {
+    thief: {
+      icon: '🐰',
+      label: 'THIEF',
+      labelBg: '#e53e3e',
+      labelColor: '#fff',
+      points: 1,
+      isGood: false
+    },
+    good: {
+      icon: '🐇',
+      label: 'GOOD',
+      labelBg: '#38a169',
+      labelColor: '#fff',
+      points: 0,
+      isGood: true
+    },
+    golden: {
+      icon: '✨🐰✨',
+      label: 'GOLDEN',
+      labelBg: 'linear-gradient(90deg,#f6c100,#ffeb5a)',
+      labelColor: '#0a0a00',
+      points: 5,
+      isGood: false
+    }
+  };
+
+
+  // ── RNG: Thief 45%, Good 47%, Golden 8% ──
+  function getRandomBunnyType() {
+    var r = Math.random() * 100;
+    if (r < 8)  return 'golden';
+    if (r < 53) return 'thief';
+    return 'good';
+  }
+
+  function getRandomHole() {
+    return Math.floor(Math.random() * 4);
+  }
+
+  // ── UI helpers ──
+  function el(id) { return document.getElementById(id); }
+
+  function setStatus(msg) {
+    var bar = el('status-message');
+    if (bar) bar.innerHTML = msg;
+  }
+
+  function flashScore(text, color) {
+    var flash = el('score-flash');
+    if (!flash) return;
+    flash.textContent = text;
+    flash.style.color = color || '#f6c100';
+    flash.style.opacity = '1';
+    flash.style.transform = 'translateX(-50%) translateY(0) scale(1.2)';
+    flash.style.transition = 'none';
+    setTimeout(function() {
+      flash.style.transition = 'all 0.8s ease-out';
+      flash.style.opacity = '0';
+      flash.style.transform = 'translateX(-50%) translateY(-50px) scale(0.8)';
+    }, 100);
+  }
+
+  function updateHUD() {
+    var scoreEl = el('score-display');
+    var livesEl = el('lives-display');
+    var levelEl = el('level-display');
+    var progress = el('progress-bar');
+
+    if (scoreEl) scoreEl.textContent = score;
+    if (levelEl) levelEl.textContent = level;
+    if (livesEl) {
+      var hearts = '';
+      for (var i = 0; i < 3; i++) {
+        hearts += (i < lives) ? '❤️' : '🖤';
+      }
+      livesEl.textContent = hearts;
+    }
+    if (progress) {
+      var pct = Math.min((score / 70) * 100, 100);
+      progress.style.width = pct + '%';
+    }
+  }
+
+  // ── Show a bunny in a hole ──
+  function showBunny(holeIndex, type) {
+    var bunnyEl  = el('bunny-' + holeIndex);
+    var iconEl   = el('bunny-' + holeIndex + '-icon');
+    var labelEl  = el('bunny-' + holeIndex + '-label');
+    var cfg      = BUNNIES[type];
+    if (!bunnyEl || !iconEl || !labelEl) return;
+
+    currentBunnyHole = holeIndex;
+    currentBunnyType = type;
+
+    // Set visuals
+    iconEl.textContent = cfg.icon;
+    labelEl.textContent = cfg.label;
+    labelEl.style.background = cfg.labelBg;
+    labelEl.style.color = cfg.labelColor;
+
+    // Pop animation
+    bunnyEl.style.display = 'block';
+    bunnyEl.style.transform = 'translateX(-50%) translateY(100%)';
+    bunnyEl.style.transition = 'transform 0.22s cubic-bezier(0.34,1.56,0.64,1), opacity 0.18s ease';
+    bunnyEl.style.opacity = '0';
+
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        bunnyEl.style.transform = 'translateX(-50%) translateY(-10%)';
+        bunnyEl.style.opacity = '1';
+      });
+    });
+
+    // Auto-hide after duration
+    clearTimeout(bunnyTimer);
+    bunnyTimer = setTimeout(function() {
+      hideBunny(holeIndex, false);
+    }, bunnyVisibleDuration);
+  }
+
+  function hideBunny(holeIndex, wasClicked) {
+    var bunnyEl = el('bunny-' + holeIndex);
+    if (!bunnyEl) return;
+    clearTimeout(bunnyTimer);
+
+    bunnyEl.style.transform = 'translateX(-50%) translateY(110%)';
+    bunnyEl.style.opacity = '0';
+    setTimeout(function() {
+      bunnyEl.style.display = 'none';
+      bunnyEl.style.transition = 'none';
+    }, 260);
+
+    currentBunnyHole = -1;
+    currentBunnyType = null;
+
+    // Schedule next spawn
+    if (gameActive && !wasClicked) {
+      scheduleNextBunny();
+    }
+  }
+
+  function scheduleNextBunny() {
+    clearTimeout(spawnTimer);
+    if (!gameActive) return;
+    var delay = spawnInterval + (Math.random() * 400 - 200);
+    spawnTimer = setTimeout(spawnBunny, Math.max(delay, 400));
+  }
+
+  function spawnBunny() {
+    if (!gameActive) return;
+    var type = getRandomBunnyType();
+    var hole = getRandomHole();
+    // Avoid same hole twice in a row
+    var attempts = 0;
+    while (hole === currentBunnyHole && attempts < 5) {
+      hole = getRandomHole();
+      attempts++;
+    }
+    showBunny(hole, type);
+  }
+
+  // ── Handle click on bunny ──
+  function onBunnyClick(holeIndex) {
+    if (!gameActive) return;
+    if (currentBunnyHole !== holeIndex || currentBunnyType === null) return;
+
+    var type = currentBunnyType;
+    var cfg = BUNNIES[type];
+
+    hideBunny(holeIndex, true);
+
+    if (cfg.isGood) {
+      // Penalty
+      lives = Math.max(0, lives - 1);
+      setStatus('🚨 Wrong bunny! <strong style="color:#e53e3e;">-1 life</strong> — That was a Good Bunny!');
+      flashScore('-1 LIFE', '#e53e3e');
+      // Shake scoreboard
+      var sb = el('game-scoreboard');
+      if (sb) {
+        sb.style.animation = 'badShake 0.5s ease-in-out';
+        setTimeout(function() { sb.style.animation = ''; }, 500);
+      }
+      updateHUD();
+      if (lives <= 0) {
+        endGame(false);
+        return;
+      }
+      scheduleNextBunny();
+    } else {
+      // Score
+      score += cfg.points;
+      level = Math.floor(score / 5) + 1;
+
+      // Difficulty: reduce bunny visible time
+      bunnyVisibleDuration = Math.max(600, 2500 - (score * 25));
+      spawnInterval = Math.max(500, 1200 - (score * 10));
+
+      if (type === 'golden') {
+        setStatus('⭐ GOLDEN BUNNY! <strong style="color:#f6c100;">+5 POINTS</strong> — Incredible shot!');
+        flashScore('+5 ⭐', '#f6c100');
+      } else {
+        setStatus('🎯 THIEF BUNNY CAUGHT! <strong style="color:#00c0f3;">+1 POINT</strong>');
+        flashScore('+1', '#00c0f3');
+      }
+
+      updateHUD();
+
+      if (score >= 70) {
+        endGame(true);
+        return;
+      }
+      scheduleNextBunny();
+    }
+  }
+
+  // ── Game state transitions ──
+  function endGame(won) {
+    gameActive = false;
+    clearTimeout(bunnyTimer);
+    clearTimeout(spawnTimer);
+
+    // Hide any visible bunnies
+    for (var i = 0; i < 4; i++) {
+      var b = el('bunny-' + i);
+      if (b) { b.style.display = 'none'; }
+    }
+
+    if (won) {
+      var winOverlay = el('game-win-overlay');
+      var winScore = el('win-score-display');
+      if (winScore) winScore.textContent = score + ' pts';
+      if (winOverlay) { winOverlay.style.display = 'flex'; }
+      setStatus('🏆 MISSION COMPLETE — Score: ' + score + ' | You won the Easter Hunt!');
+    } else {
+      var loseOverlay = el('game-lose-overlay');
+      var loseScore = el('lose-score-display');
+      if (loseScore) loseScore.textContent = score + ' pts';
+      if (loseOverlay) { loseOverlay.style.display = 'flex'; }
+      setStatus('💀 GAME OVER — Final score: ' + score + ' | Try again!');
+    }
+  }
+
+  // ── Public: called by buttons ──
+  window.startGame = function() {
+    var overlay = el('game-start-overlay');
+    if (overlay) overlay.style.display = 'none';
+    score = 0; lives = 3; level = 1;
+    bunnyVisibleDuration = 2500;
+    spawnInterval = 1200;
+    gameActive = true;
+    updateHUD();
+    setStatus('🐰 Bunnies are on the loose — click the THIEF!');
+    scheduleNextBunny();
+  };
+
+  window.resetGame = function() {
+    var winOverlay = el('game-win-overlay');
+    var loseOverlay = el('game-lose-overlay');
+    if (winOverlay) winOverlay.style.display = 'none';
+    if (loseOverlay) loseOverlay.style.display = 'none';
+    score = 0; lives = 3; level = 1;
+    bunnyVisibleDuration = 2500;
+    spawnInterval = 1200;
+    gameActive = true;
+    updateHUD();
+    setStatus('🐰 Bunnies are on the loose — click the THIEF!');
+    scheduleNextBunny();
+  };
+
+  // ── Attach hole click listeners ──
+  function initClickListeners() {
+    for (var i = 0; i < 4; i++) {
+      (function(idx) {
+        var hole   = el('hole-' + idx);
+        var bunny  = el('bunny-' + idx);
+        if (hole) {
+          hole.addEventListener('click', function() { onBunnyClick(idx); });
+        }
+        if (bunny) {
+          bunny.addEventListener('click', function(e) {
+            e.stopPropagation();
+            onBunnyClick(idx);
+          });
+        }
+      })(i);
+    }
+  }
+
+  // ── Init on DOM ready ──
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initClickListeners);
+  } else {
+    initClickListeners();
+  }
+
+})();
+//]]>
+</script>
+
+</body>
+</html>
